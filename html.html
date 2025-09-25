@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USB Industrial — Usinagem de Precisão</title>
+  <meta name="description" content="USB Industrial — soluções em usinagem CNC, prototipagem e consultoria técnica. Solicite orçamento." />
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand-blue: #003d80;
+      --brand-dark: #0056b3;
+      --accent: #ffcc00;
+      --bg: #f9f9f9;
+      --card-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      --max-width: 1100px;
+      --muted: #7b8898;
+    }
+
+    /* RESET */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      -webkit-font-smoothing:antialiased;
+      background:var(--bg);
+      color:#222;
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    a{color:inherit}
+    img,iframe,video{max-width:100%;display:block}
+
+    /* HEADER */
+    header{
+      position:fixed;top:0;left:0;width:100%;z-index:1200;
+      background:linear-gradient(180deg, rgba(0,61,128,0.98), rgba(0,61,128,0.92));
+      color:white;display:flex;align-items:center;justify-content:space-between;
+      padding:14px 26px;gap:16px;backdrop-filter: blur(6px);
+      box-shadow:0 4px 14px rgba(0,0,0,0.08);
+    }
+    .container{max-width:var(--max-width);margin:0 auto;width:100%;padding:0 20px}
+    .header-left{display:flex;align-items:center;gap:16px}
+    .logo{font-weight:700;font-size:1.1rem;letter-spacing:0.6px}
+    .logo small{display:block;font-weight:300;font-size:0.7rem;opacity:0.9}
+
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:600;font-size:0.95rem}
+    nav a:hover{color:var(--accent)}
+
+    .btn-top{background:var(--accent);color:var(--brand-blue);padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none}
+    .btn-top:hover{filter:brightness(.95);transform:translateY(-2px)}
+
+    /* mobile menu */
+    .menu-toggle{display:none;font-size:1.6rem;cursor:pointer}
+    @media (max-width:900px){
+      nav{display:none;position:absolute;right:18px;top:64px;background:linear-gradient(180deg, rgba(0,61,128,0.98), rgba(0,61,128,0.92));flex-direction:column;padding:18px;border-radius:10px;min-width:200px}
+      header.active nav{display:flex}
+      .menu-toggle{display:block}
+    }
+
+    /* spacing to account for fixed header */
+    main{padding-top:88px}
+
+/* ================= HERO (ATUALIZADO) ================= */
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  background: linear-gradient(0deg, rgba(6,18,33,0.36), rgba(6,18,33,0.12)), url("https://media.istockphoto.com/id/1353946955/pt/foto/female-steel-factory-worker-at-work.jpg?s=612x612&w=0&k=20&c=UnjrZFPyqwuulvMBo6grbQNxs3YJk5O_-gSrFcbPja0=")
+              no-repeat center center/cover;
+  transition: background 0.4s ease;
+  will-change: transform;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 24px;
+  animation: fadeInUp .9s ease both;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  text-shadow: 3px 6px 18px rgba(0, 0, 0, 0.55);
+  margin-bottom: 12px;
+  line-height: 1.05;
+  color: #fff;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.55);
+  color: #f5f7fa;
+  opacity: .95;
+}
+
+/* Botões estilizados modernos */
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Primary elevated gradient button */
+.btn-primary {
+  background: linear-gradient(135deg, #ff6600, #ff3300);
+  color: white;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 40px;
+  text-decoration: none;
+  transition: all 0.28s cubic-bezier(.2,.9,.2,1);
+  box-shadow: 0 10px 30px rgba(255, 80, 0, 0.18);
+  display: inline-flex;
+  gap:10px;
+  align-items:center;
+}
+
+/* subtle micro-anim */
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 18px 36px rgba(255, 80, 0, 0.28);
+}
+
+/* outline inverse CTA */
+.btn-outline {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.9);
+  color: white;
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 40px;
+  text-decoration: none;
+  transition: all 0.28s;
+  display:inline-flex;
+  gap:10px;
+  align-items:center;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: #222;
+  transform: translateY(-3px) scale(1.02);
+  border-color: transparent;
+}
+
+/* small button icon tweak */
+.btn-primary svg, .btn-outline svg { width:18px;height:18px;opacity:.95; }
+
+/* ================= SECTIONS, CARDS, GRID ================= */
+section{padding:64px 0}
+section .container h2{text-align:center;color:var(--brand-blue);margin-bottom:24px}
+section .container p{text-align:center;max-width:880px;margin:0 auto}
+
+/* GRID CARDS */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:var(--card-shadow);text-align:center;transition:transform .28s ease,box-shadow .28s;border:1px solid rgba(0,0,0,0.02)}
+.card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 40px rgba(0,0,0,0.12);border-color:rgba(255,204,0,0.12)}
+.card h3{margin:6px 0;color:var(--brand-dark)}
+
+/* depoimentos - carrossel simples */
+.depoimentos{background:#f1f5f9;border-radius:12px;padding:28px;position:relative;overflow:hidden}
+blockquote{font-style:italic;margin:12px auto;color:#333;max-width:760px}
+.testimonial { display:none; text-align:left; }
+.testimonial.active { display:block; }
+
+/* ORCAMENTO FORM */
+#orcamento{background:linear-gradient(180deg,var(--brand-dark),var(--brand-blue));color:white}
+#orcamento .form-wrap{background:transparent;padding:28px;border-radius:12px;max-width:980px;margin:0 auto}
+#orcamento form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#orcamento label{display:block;font-size:0.85rem;margin-bottom:6px;color:rgba(255,255,255,0.95)}
+#orcamento input,#orcamento select,#orcamento textarea{padding:12px;border-radius:8px;border:none;font-size:0.95rem}
+#orcamento input:focus,#orcamento select:focus,#orcamento textarea:focus{outline:3px solid rgba(255,204,0,0.25)}
+#orcamento textarea{resize:vertical}
+#orcamento .full{grid-column:1/ -1}
+#orcamento button{grid-column:1/ -1;padding:14px;border-radius:999px;background:var(--accent);color:var(--brand-blue);font-weight:800;border:none;cursor:pointer}
+#orcamento button:hover{filter:brightness(.98)}
+
+/* file upload style */
+.file-row { display:flex; gap:12px; align-items:center; }
+.file-row input[type="file"] { display:block; }
+
+/* CONTATO */
+#contato .grid-contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@media (max-width:900px){#contato .grid-contact{grid-template-columns:1fr}}
+
+/* RODAPE */
+footer{background:var(--brand-blue);color:white;padding:34px 20px;text-align:center}
+
+/* CHAT (melhorado) */
+#chatbot-container{position:fixed;right:20px;bottom:20px;z-index:1300}
+#chat-icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand-dark);color:white;font-size:28px;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,0.18);transition:transform .18s}
+#chat-icon:hover{transform:translateY(-4px)}
+#chat-box{width:360px;height:480px;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:white;box-shadow:0 18px 42px rgba(0,0,0,0.18);transform:translateY(20px);opacity:0;pointer-events:none;transition:all .28s}
+#chat-box.active{transform:translateY(0);opacity:1;pointer-events:auto}
+#chat-header{background:var(--brand-dark);color:white;padding:12px 14px;font-weight:700;text-align:center}
+#chat-messages{flex:1;padding:12px;overflow:auto;background:#fafafa}
+.chat-message{max-width:78%;padding:10px;border-radius:10px;margin:8px 0;font-size:14px;word-break:break-word}
+.user-message{background:var(--brand-dark);color:white;margin-left:auto}
+.bot-message{background:#f1f5f9;color:#222;margin-right:auto}
+#chat-input-area{display:flex;border-top:1px solid #eee;padding:8px}
+#chat-input{flex:1;border:none;padding:10px 12px;font-size:14px;border-radius:8px;background:#fff;box-shadow:inset 0 1px 2px rgba(0,0,0,0.03)}
+#chat-send{background:var(--brand-dark);border:none;color:white;padding:10px 14px;border-radius:8px;cursor:pointer;margin-left:8px}
+.typing { font-style: italic; opacity: .8; }
+
+/* pulses and subtle animations */
+@keyframes fadeInUp {
+  from { opacity:0; transform: translateY(18px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,204,0,0.45); }
+  70% { transform: scale(1.04); box-shadow: 0 0 0 12px rgba(255,204,0,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,204,0,0); }
+}
+#chat-icon.pulse { animation: pulse 2.2s infinite; }
+
+/* small screens adjustments */
+@media (max-width:600px){
+  .hero{min-height:62vh}
+  header{padding:12px}
+  .btn{padding:10px 18px}
+  #chat-box{width:100%;height:52vh;right:0;left:0;border-radius:0}
+  #chatbot-container{right:10px;left:auto;bottom:10px}
+}
+
+/* FIXO NO CANTO INFERIOR DIREITO (garantia) */
+#chatbot-container {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  z-index: 9999 !important;
+}
+#chat-box {
+  position: fixed !important;
+  bottom: 80px !important;
+  right: 20px !important;
+  z-index: 9999 !important;
+}
+
+/* accessibility focus */
+a:focus, button:focus, input:focus { outline: 3px solid rgba(0,86,179,0.18); outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-left">
+      <div class="logo" aria-label="USB Industrial">
+        USB Industrial
+        <small>Usinagem de Precisão</small>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="menu-toggle" aria-hidden="true" tabindex="0">☰</div>
+      <nav aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#clientes">Clientes</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#orcamento">Orçamento</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a href="#orcamento" class="btn-top">Solicitar Orçamento</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-label="Apresentação">
+      <div class="hero-content container">
+        <h1>Excelência em Usinagem de Precisão</h1>
+        <p>Soluções industriais sob medida — usinagem CNC, prototipagem e consultoria técnica para projetos críticos.</p>
+        <div class="hero-buttons">
+          <a href="#orcamento" class="btn-primary" id="cta-orcamento">
+            <!-- SVG rocket icon -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2 22c0-4.418 3.582-8 8-8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 2c5.523 0 10 4.477 10 10 0 2-0.5 3.9-1.4 5.6L12 22 3.4 17.6C2.5 15.9 2 14 2 12 2 6.477 6.477 2 12 2z" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255,255,255,0.05)"/>
+            </svg>
+            🚀 Solicitar Orçamento
+          </a>
+
+          <a href="#contato" class="btn-outline" id="cta-contato">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            💬 Fale Conosco
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="container">
+        <h2>Sobre Nós</h2>
+        <p>A <strong>USB Industrial</strong> é especializada em usinagem de precisão, prototipagem e consultoria técnica. Nosso compromisso é fornecer soluções industriais eficientes e de alta qualidade para empresas de todos os portes.</p>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+      <div class="container">
+        <h2>O que Fazemos</h2>
+        <div class="grid" role="list">
+          <article class="card fade-in-up" role="listitem" aria-labelledby="s1">
+            <div style="font-size:28px">🔧</div>
+            <h3 id="s1">Usinagem CNC</h3>
+            <p>Produção de peças técnicas com altíssima precisão e repetibilidade.</p>
+          </article>
+
+          <article class="card fade-in-up" role="listitem" aria-labelledby="s2">
+            <div style="font-size:28px">⚙️</div>
+            <h3 id="s2">Prototipagem</h3>
+            <p>Desenvolvimento de protótipos funcionais para testes e validação rápida.</p>
+          </article>
+
+          <article class="card fade-in-up" role="listitem" aria-labelledby="s3">
+            <div style="font-size:28px">📊</div>
+            <h3 id="s3">Consultoria</h3>
+            <p>Suporte técnico para otimização de processos, redução de custos e qualidade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section id="diferenciais">
+      <div class="container">
+        <h2>Nossos Diferenciais</h2>
+        <div class="grid">
+          <div class="card">✔️ Tecnologia de ponta</div>
+          <div class="card">✔️ Equipe especializada</div>
+          <div class="card">✔️ Atendimento ágil</div>
+          <div class="card">✔️ Qualidade certificada</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section id="clientes">
+      <div class="container">
+        <h2>Clientes e Parceiros</h2>
+        <p>Alguns de nossos clientes e parceiros de confiança.</p>
+        <div class="grid">
+          <div class="card">Logo Cliente A</div>
+          <div class="card">Logo Cliente B</div>
+          <div class="card">Logo Cliente C</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS (CARROSSEL SIMPLES) -->
+    <section id="depoimentos">
+      <div class="container depoimentos">
+        <h2>Depoimentos</h2>
+
+        <div id="testimonials">
+          <div class="testimonial active">
+            <blockquote>"A USB Industrial nos ajudou a alcançar níveis de precisão que antes eram impossíveis." – Cliente X</blockquote>
+          </div>
+          <div class="testimonial">
+            <blockquote>"Profissionais dedicados e resultados impecáveis!" – Cliente Y</blockquote>
+          </div>
+          <div class="testimonial">
+            <blockquote>"Parceria que gera confiança e inovação." – Cliente Z</blockquote>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:12px">
+          <button id="prevTestimonial" aria-label="Anterior">◀</button>
+          <button id="nextTestimonial" aria-label="Próximo">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORÇAMENTO -->
+    <section id="orcamento">
+      <div class="form-wrap container">
+        <h2 style="color:white;text-align:center;margin-bottom:8px">Solicite um Orçamento</h2>
+        <p style="color:rgba(255,255,255,0.95);text-align:center;margin-bottom:18px">Preencha o formulário abaixo com as informações do seu projeto. Vamos responder em até 1 dia útil.</p>
+
+        <form id="form-orcamento" aria-label="Formulário de orçamento">
+          <div>
+            <label for="nome">Nome *</label>
+            <input id="nome" name="nome" type="text" required placeholder="Seu nome completo" />
+          </div>
+
+          <div>
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" required placeholder="seu@exemplo.com" />
+          </div>
+
+          <div>
+            <label for="telefone">Telefone</label>
+            <input id="telefone" name="telefone" type="tel" placeholder="(11) 9XXXX-XXXX" />
+          </div>
+
+          <div>
+            <label for="servico">Serviço</label>
+            <select id="servico" name="servico">
+              <option>Usinagem CNC</option>
+              <option>Prototipagem</option>
+              <option>Consultoria Técnica</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label for="descricao">Descrição do Projeto *</label>
+            <textarea id="descricao" name="descricao" rows="5" required placeholder="Descreva o projeto ou anexe um desenho (link)."></textarea>
+          </div>
+
+          <div style="grid-column:1/-1" class="file-row">
+            <label for="anexo" style="color:white">Anexar arquivo (desenho / PDF / imagem)</label>
+            <input id="anexo" name="anexo" type="file" accept=".pdf,image/*,application/*" />
+          </div>
+
+          <div class="full">
+            <button type="submit" id="submit-orcamento">Enviar Pedido</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container">
+        <h2>Contato</h2>
+        <div class="grid-contact">
+          <div>
+            <p>📍 Rua da Indústria, 123 – São Paulo, SP</p>
+            <p>📞 <a href="tel:+5511999999999">(11) 99999-9999</a></p>
+            <p>✉️ <a href="mailto:contato@usbindustrial.com.br">contato@usbindustrial.com.br</a></p>
+            <p style="margin-top:12px">Horário de atendimento: Segunda a Sexta — 08:00 às 18:00</p>
+          </div>
+          <div>
+            <iframe loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.8079179755123!2d-46.662325!3d-23.507004" width="100%" height="300" style="border:0;border-radius:12px" allowfullscreen="" aria-hidden="false"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODAPE -->
+    <footer>
+      <div class="container">
+        <p>© 2025 USB Industrial — Todos os direitos reservados.</p>
+        <p>Desenvolvido com 💙</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- CHAT -->
+  <div id="chatbot-container" aria-live="polite">
+    <div id="chat-icon" role="button" aria-label="Abrir chat" tabindex="0">💬</div>
+
+    <div id="chat-box" role="dialog" aria-label="Assistente USB Industrial" aria-hidden="true">
+      <div id="chat-header">Assistente USB Industrial</div>
+      <div id="chat-messages" aria-atomic="true"></div>
+      <div id="chat-input-area">
+        <input id="chat-input" aria-label="Digite sua mensagem" placeholder="Digite sua mensagem..." />
+        <button id="chat-send" aria-label="Enviar">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /********************
+     * UI interactions
+     ********************/
+    const headerEl = document.querySelector('header');
+    const menuToggle = document.querySelector('.menu-toggle');
+    menuToggle.addEventListener('click', () => headerEl.classList.toggle('active'));
+    menuToggle.addEventListener('keydown', e => { if(e.key==='Enter') headerEl.classList.toggle('active'); });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth',block:'start'});
+          if(window.innerWidth<=900) headerEl.classList.remove('active');
+        }
+      });
+    });
+
+    /* reveal animations on scroll for .fade-in-up elements */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(ent => {
+        if(ent.isIntersecting) ent.target.style.animation = 'fadeInUp .8s ease forwards';
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+    /********************
+     * Testimonials carousel
+     ********************/
+    const testimonials = Array.from(document.querySelectorAll('.testimonial'));
+    let tIndex = 0;
+    document.getElementById('nextTestimonial').addEventListener('click', () => {
+      testimonials[tIndex].classList.remove('active');
+      tIndex = (tIndex + 1) % testimonials.length;
+      testimonials[tIndex].classList.add('active');
+    });
+    document.getElementById('prevTestimonial').addEventListener('click', () => {
+      testimonials[tIndex].classList.remove('active');
+      tIndex = (tIndex - 1 + testimonials.length) % testimonials.length;
+      testimonials[tIndex].classList.add('active');
+    });
+    // auto-rotate
+    setInterval(() => {
+      testimonials[tIndex].classList.remove('active');
+      tIndex = (tIndex + 1) % testimonials.length;
+      testimonials[tIndex].classList.add('active');
+    }, 7000);
+
+    /********************
+     * Form handling + validation
+     ********************/
+    const form = document.getElementById('form-orcamento');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const nome = (data.get('nome') || 'Cliente').trim();
+      // Simple client-side validation (email format)
+      const email = (data.get('email') || '').trim();
+      if(!/.+@.+\..+/.test(email)){
+        showToast('Por favor, informe um email válido.');
+        return;
+      }
+      // Simulate upload sending
+      document.getElementById('submit-orcamento').disabled = true;
+      showToast(`Obrigado ${nome}! Enviando seu pedido...`);
+      // simulate small delay
+      await new Promise(r => setTimeout(r, 900));
+      showToast(`Obrigado ${nome}! Seu pedido de orçamento foi enviado com sucesso.`);
+      form.reset();
+      document.getElementById('submit-orcamento').disabled = false;
+    });
+
+    function showToast(text){
+      const el = document.createElement('div');
+      el.textContent = text;
+      el.style.position = 'fixed';
+      el.style.left = '50%';
+      el.style.transform = 'translateX(-50%)';
+      el.style.bottom = '28px';
+      el.style.background = 'rgba(0,0,0,0.85)';
+      el.style.color = 'white';
+      el.style.padding = '12px 18px';
+      el.style.borderRadius = '10px';
+      el.style.zIndex = 20000;
+      el.style.boxShadow = '0 8px 26px rgba(0,0,0,0.25)';
+      document.body.appendChild(el);
+      setTimeout(()=>{el.style.transition='all .4s';el.style.opacity='0';el.style.transform='translateX(-50%) translateY(20px)'} ,2600);
+      setTimeout(()=>el.remove(),3200);
+    }
+
+    /********************
+     * Chat: smarter frontend assistant
+     *
+     * - Local simulation of intelligence via keywords
+     * - Typing simulation
+     * - Local history in localStorage
+     * - Placeholder for external API integration (commented)
+     ********************/
+    const chatIcon = document.getElementById('chat-icon');
+    const chatBox = document.getElementById('chat-box');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('chat-input');
+    const chatSend = document.getElementById('chat-send');
+    const whatsappNumber = '5511999999999';
+    let useAPI = false; // set to true if you later integrate with an external LLM backend
+
+    // Small UX: show pulse for the icon to attract attention
+    chatIcon.classList.add('pulse');
+
+    // restore messages from localStorage
+    const CHAT_KEY = 'usb_chat_history_v1';
+    function saveChatHistory(){
+      const nodes = Array.from(chatMessages.querySelectorAll('.chat-message')).map(n => ({who: n.dataset.who, text: n.innerText}));
+      localStorage.setItem(CHAT_KEY, JSON.stringify(nodes.slice(-60)));
+    }
+    function loadChatHistory(){
+      const raw = localStorage.getItem(CHAT_KEY);
+      if(!raw) return;
+      try{
+        const arr = JSON.parse(raw);
+        arr.forEach(m => {
+          const el = document.createElement('div');
+          el.className = 'chat-message ' + (m.who === 'user' ? 'user-message' : 'bot-message');
+          el.dataset.who = m.who;
+          el.innerText = m.text;
+          chatMessages.appendChild(el);
+        });
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }catch(e){}
+    }
+    loadChatHistory();
+
+    function appendMessage(text, who){
+      const d = document.createElement('div');
+      d.className = 'chat-message ' + (who==='user'? 'user-message':'bot-message');
+      d.dataset.who = who;
+      d.innerText = text;
+      chatMessages.appendChild(d);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      saveChatHistory();
+    }
+
+    function simulateTypingReveal(text, delayBase = 600){
+      // show temporary typing indicator
+      const typing = document.createElement('div');
+      typing.className = 'chat-message bot-message typing';
+      typing.innerText = 'Digitando...';
+      chatMessages.appendChild(typing);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return new Promise(res => {
+        const t = delayBase + Math.min(1800, text.length * 25);
+        setTimeout(() => {
+          typing.remove();
+          appendMessage(text, 'bot');
+          res();
+        }, t);
+      });
+    }
+
+    async function sendMessage(){
+      const txt = chatInput.value.trim();
+      if(!txt) return;
+      appendMessage(txt,'user');
+      chatInput.value = '';
+      // simple local understanding for quick answers
+      const reply = await getBotReply(txt);
+      if(reply){
+        await simulateTypingReveal(reply);
+      } else {
+        // fallback: offer whatsapp contact and open link
+        await simulateTypingReveal('Não tenho essa informação no momento. Posso te encaminhar para nosso atendimento via WhatsApp?');
+        // open WA after short delay
+        setTimeout(()=>{ window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Cliente: ' + txt)}`,'_blank'); },800);
+      }
+      chatIcon.classList.remove('pulse'); // once user interacts, stop pulsing
+      saveChatHistory();
+    }
+
+    async function getBotReply(msg){
+      msg = msg.toLowerCase();
+      // If you enable API integration, prefer that:
+      if(useAPI){
+        try{
+          // Example of how you'd call your server that proxies to an LLM:
+          // const res = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({prompt:msg})});
+          // const data = await res.json();
+          // return data.reply;
+          // (Left as placeholder — no external calls by default)
+        }catch(e){
+          console.warn('API chat error', e);
+        }
+      }
+
+      // Rule-based responses (local)
+      const greetings = ['oi','olá','ola','bom dia','boa tarde','boa noite','hello','hi'];
+      if(greetings.some(g => msg.includes(g))) return 'Olá! 👋 Sou o assistente da USB Industrial. Posso te ajudar com orçamentos, serviços, contato ou dúvidas sobre prazos.';
+
+      if(msg.includes('serviço') || msg.includes('fazem') || msg.includes('trabalham') || msg.includes('o que') && msg.includes('faz')) {
+        return 'Trabalhamos com usinagem CNC, prototipagem, retrabalho de peças, soldagem e consultoria técnica. Quer abrir o formulário de orçamento?';
+      }
+      if(msg.includes('orçamento') || msg.includes('preço') || msg.includes('valor')) {
+        return 'Posso abrir o formulário de orçamento pra você. Informe o nome do projeto e, se possível, anexe um desenho no formulário.';
+      }
+      if(msg.includes('telefone')||msg.includes('contato')||msg.includes('email')) {
+        return 'Nosso telefone é (11) 99999-9999 e o email é contato@usbindustrial.com.br. Deseja que eu gere a mensagem para o WhatsApp?';
+      }
+      if(msg.includes('horário')||msg.includes('atendimento')) {
+        return 'Atendemos de Segunda a Sexta, das 08:00 às 18:00. Precisa de atendimento urgente? Posso encaminhar para o WhatsApp.';
+      }
+      if(msg.includes('prazo')||msg.includes('tempo')||msg.includes('lead')) {
+        return 'O prazo depende da complexidade: peças simples podem ser em poucos dias; projetos maiores, semanas. Quer enviar os detalhes para avaliarmos?';
+      }
+      if(msg.includes('orcamento automático') || msg.includes('integração')) {
+        return 'Posso preparar um template de pedido de orçamento automático. Quer que eu gere um link com instruções para anexar seu desenho?';
+      }
+      // fallback small talk
+      const fallback = [
+        'Interessante, me conta mais sobre o projeto (material, tolerâncias e quantidade).',
+        'Posso te direcionar para o formulário de orçamento ou conectar ao WhatsApp para atendimento humano. Qual prefere?'
+      ];
+      return fallback[Math.floor(Math.random()*fallback.length)];
+    }
+
+    chatIcon.addEventListener('click', () => {
+      chatBox.classList.toggle('active');
+      if(chatBox.classList.contains('active')) {
+        chatBox.setAttribute('aria-hidden','false');
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      } else chatBox.setAttribute('aria-hidden','true');
+    });
+
+    chatSend.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', e => { if(e.key==='Enter') sendMessage(); });
+    chatIcon.addEventListener('keydown', e => { if(e.key==='Enter') chatIcon.click(); });
+
+    /********************
+     * Optional: prepare for external AI integration
+     *
+     * - This is a placeholder showing how to call a server-side endpoint.
+     * - DO NOT enable 'useAPI' until you implement a secure server proxy (never call OpenAI keys directly from browser).
+     *
+     * Example (server must exist):
+     *
+     * async function callExternalAI(userText){
+     *   const res = await fetch('/api/assistant', {
+     *     method:'POST',
+     *     headers:{ 'Content-Type':'application/json' },
+     *     body: JSON.stringify({ prompt: userText })
+     *   });
+     *   const data = await res.json();
+     *   return data.reply;
+     * }
+     *
+     * In production, implement rate-limiting, authentication, and sanitize inputs.
+     ********************/
+
+    /********************
+     * Small accessibility / UX helpers
+     ********************/
+    // focus first input if user opens chat on mobile quickly
+    chatIcon.addEventListener('click', () => {
+      setTimeout(()=> chatInput.focus(), 300);
+    });
+
+    /********************
+     * End of scripts
+     ********************/
+  </script>
+</body>
+</html>
